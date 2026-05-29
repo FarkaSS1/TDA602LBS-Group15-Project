@@ -1,0 +1,5 @@
+*.class
+build/
+.idea
+.gradle.DS_Store
+JNDIExploit.v1.2.zip

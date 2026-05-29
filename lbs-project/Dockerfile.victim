@@ -1,0 +1,8 @@
+FROM log4shell-safe-app
+
+USER root
+
+RUN apk update && \
+    apk add iptables
+
+USER appuser

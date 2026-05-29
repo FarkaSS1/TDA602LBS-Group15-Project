@@ -1,0 +1,32 @@
+services:
+
+  # The (not) vulnerable application
+  victim:
+    build: 
+      context: .
+      dockerfile: Dockerfile.victim
+    container_name: victim-machine-safe
+    ports:
+      - "8080:8080"
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - LOG4J_FORMAT_MSG_NO_LOOKUPS=true
+    networks:
+      - isolated-network
+
+  # The attacker
+  attacker:
+    build: 
+      context: .
+      dockerfile: Dockerfile.attacker
+    container_name: attacker-machine-defended
+    command: sleep infinity 
+    networks:
+      - isolated-network
+
+# The isolated network
+networks:
+  isolated-network:
+    driver: bridge
+    internal: true
